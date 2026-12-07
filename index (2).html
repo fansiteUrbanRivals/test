@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon Fansite Urban Rivals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1d1f24;
+    --paper: #2a2d34;
+    --text: #f3f1ea;
+    --muted: #a9acb5;
+    --spray: #ffd400;
+    --hit: #ff3d6e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Work Sans", system-ui, sans-serif;
+    line-height: 1.6;
+  }
+  a { color: var(--spray); }
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 3px solid var(--hit);
+    outline-offset: 2px;
+  }
+  header, main, footer { max-width: 860px; margin: 0 auto; padding: 0 1.25rem; }
+  nav { display: flex; gap: 1.5rem; padding: 1.25rem 0; flex-wrap: wrap; }
+  nav a { text-decoration: none; font-weight: 600; color: var(--text); }
+  nav a:hover { color: var(--spray); }
+
+  .hero { padding: 3rem 0 2.5rem; }
+  h1 {
+    font-family: "Bowlby One", Impact, sans-serif;
+    font-weight: 400;
+    font-size: clamp(2.6rem, 9vw, 5.5rem);
+    line-height: 0.95;
+    margin: 0 0 1rem;
+    transform: rotate(-2deg);
+    transform-origin: left;
+  }
+  .hero p { max-width: 48ch; color: var(--muted); font-size: 1.1rem; }
+
+  h2 { font-family: "Bowlby One", Impact, sans-serif; font-weight: 400; font-size: 1.7rem; margin: 3rem 0 1rem; }
+
+  .calc {
+    background: var(--paper);
+    border-left: 8px solid var(--spray);
+    padding: 1.5rem;
+  }
+  .row { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .row label { display: flex; flex-direction: column; gap: .3rem; flex: 1 1 140px; font-weight: 600; }
+  input {
+    font: inherit; padding: .6rem; border: 2px solid var(--muted);
+    background: var(--bg); color: var(--text); border-radius: 4px;
+  }
+  .result { font-size: 1.15rem; min-height: 3.2rem; }
+  .result strong { color: var(--spray); font-size: 1.6rem; }
+  .hit { color: var(--hit); font-weight: 600; }
+
+  nav a[aria-current="page"] { color: var(--spray); border-bottom: 3px solid var(--spray); }
+  nav a.lottery { background: var(--spray); color: #1d1f24; padding: .2rem .8rem; border-radius: 4px; border-bottom: 0; }
+  nav a.lottery:hover { background: var(--hit); color: #fff; }
+  nav a.lottery[aria-current="page"] { background: var(--hit); color: #fff; border-bottom: 0; }
+  [hidden] { display: none !important; }
+
+  .banner { background: var(--spray); color: #1d1f24; padding: 2rem 1.5rem; margin: 1rem 0 2rem; transform: rotate(-1deg); box-shadow: 8px 8px 0 var(--hit); }
+  .banner h1 { transform: none; margin: 0; font-size: clamp(2.2rem, 8vw, 4.5rem); animation: none; }
+  .banner p { margin: .75rem 0 0; font-weight: 600; font-size: 1.1rem; }
+  .btn { font: inherit; font-weight: 600; background: var(--spray); color: #1d1f24; border: 0; padding: .8rem 1.4rem; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; }
+  .btn:hover { background: var(--hit); color: #fff; }
+  .btn.alt { background: transparent; color: var(--text); border: 2px solid var(--muted); }
+  .actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+
+  .overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.6);
+    display: flex; align-items: center; justify-content: center;
+    padding: 1.25rem; z-index: 50;
+  }
+  .overlay[hidden] { display: none; }
+  .pass-card {
+    width: 100%; max-width: 380px;
+    background: linear-gradient(180deg, #23262c, #1a1c21);
+    border: 1px solid #3a3d44; border-radius: 14px;
+    box-shadow: 0 0 0 1px rgba(255,212,0,.15), 0 20px 50px rgba(0,0,0,.5);
+    overflow: hidden;
+    animation: popin .25s ease both;
+  }
+  @keyframes popin { from { transform: scale(.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .pass-top { display: flex; align-items: center; gap: .9rem; padding: 1.1rem 1.1rem .9rem; border-bottom: 1px dashed #3a3d44; }
+  .pass-chip {
+    width: 54px; height: 54px; border-radius: 8px; flex: none;
+    background: linear-gradient(135deg, #3a3f4a, #15171b);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+  }
+  .pass-id { font-size: .68rem; letter-spacing: .06em; color: var(--spray); font-weight: 600; text-transform: uppercase; margin: 0 0 .2rem; }
+  .pass-name { margin: 0; font-weight: 600; }
+  .pass-ref { margin: .15rem 0 0; font-size: .75rem; color: var(--muted); }
+  .pass-body { padding: 1.3rem 1.1rem 1.5rem; text-align: center; }
+  .pass-body p { color: var(--muted); margin: 0 0 1.2rem; font-size: .95rem; }
+  .pass-close {
+    position: absolute; top: .6rem; right: .8rem;
+    background: none; border: 0; color: var(--muted); font-size: 1.4rem;
+    cursor: pointer; line-height: 1; padding: .3rem;
+  }
+  .pass-close:hover { color: var(--text); }
+  .pass-card { position: relative; }
+  ul.todo { padding-left: 1.2rem; color: var(--muted); }
+  footer { padding: 3rem 1.25rem 2rem; color: var(--muted); font-size: .9rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero h1 { animation: slam .5s cubic-bezier(.2,1.4,.4,1) both; }
+    @keyframes slam { from { transform: rotate(-2deg) scale(1.25); opacity: 0; } to { transform: rotate(-2deg) scale(1); opacity: 1; } }
+  }
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Navigation principale">
+    <a href="#accueil" data-tab="accueil">Accueil</a>
+    <a href="#loterie" data-tab="loterie" class="lottery">Loterie quotidienne gratuite</a>
+  </nav>
+  <section class="hero" data-view="accueil">
+    <h1>Le fansite des Rivals</h1>
+    <p>Guides, tier lists et outils pour les joueurs d'Urban Rivals. Fait par un joueur, pour les joueurs.</p>
+  </section>
+</header>
+
+<main>
+  <section id="loterie" data-view="loterie" hidden>
+    <div class="banner">
+      <h1>Loterie quotidienne gratuite</h1>
+      <p>Une chance de gagner chaque jour. Ne la rate pas.</p>
+    </div>
+    <p>Connecte-toi à Urban Rivals via le bouton connexion ci-dessous pour tenter ta chance à la loterie gratuite du jour.</p>
+    <div class="actions">
+      <a class="btn" id="openPass" href="https://www.urban-rivals.com" target="_blank" rel="noopener">Connexion à Urban Rivals</a>
+    </div>
+  </section>
+
+  <div class="overlay" id="passOverlay" hidden>
+    <div class="pass-card" role="dialog" aria-modal="true" aria-labelledby="passTitle">
+      <button class="pass-close" id="passClose" type="button" aria-label="Fermer">×</button>
+      <div class="pass-top">
+        <div class="pass-chip">🎮</div>
+        <div>
+          <p class="pass-id">Passage vers le jeu</p>
+          <p class="pass-name" id="passTitle">Rival en route</p>
+          <p class="pass-ref">Réf. FAN-SITE-01</p>
+        </div>
+      </div>
+      <div class="pass-body">
+        <p>Tu vas quitter ce fansite pour te connecter directement sur le site officiel d'Urban Rivals. On ne te demande jamais ton mot de passe ici.</p>
+        <a class="btn" href="https://www.urban-rivals.com" target="_blank" rel="noopener">Se connecter sur Urban Rivals</a>
+      </div>
+    </div>
+  </div>
+  <section id="outils" data-view="accueil">
+    <h2>Calculateur d'attaque</h2>
+    <div class="calc">
+      <div class="row">
+        <label>Puissance de ta carte
+          <input id="pow" type="number" min="1" max="12" value="5">
+        </label>
+        <label>Pillz que tu mises
+          <input id="pillz" type="number" min="0" max="12" value="3">
+        </label>
+      </div>
+      <div class="row">
+        <label>Puissance adverse
+          <input id="opow" type="number" min="1" max="12" value="6">
+        </label>
+        <label>Pillz adverses
+          <input id="opillz" type="number" min="0" max="12" value="1">
+        </label>
+      </div>
+      <p class="result" id="out" aria-live="polite"></p>
+    </div>
+    <p style="color:var(--muted);font-size:.9rem">Formule utilisée : attaque = puissance × (pillz + 1). Les bonus de clan et de capacités ne sont pas pris en compte.</p>
+  </section>
+
+  <section id="bientot" data-view="accueil">
+    <h2>À venir sur le site</h2>
+    <ul class="todo">
+      <li>Tier list des clans</li>
+      <li>Guides pour débutants</li>
+      <li>Base de données des cartes</li>
+    </ul>
+  </section>
+
+  <section id="a-propos" data-view="accueil">
+    <h2>À propos</h2>
+    <p>Ce site est un projet de fan, non affilié à Urban Rivals ni à son éditeur. Urban Rivals, ses cartes et ses visuels appartiennent à leurs propriétaires respectifs.</p>
+  </section>
+</main>
+
+<footer>© 2026 Mon Fansite Urban Rivals. Site non officiel.</footer>
+
+<script>
+  const $ = id => document.getElementById(id);
+  function calc() {
+    const a = Number($("pow").value) * (Number($("pillz").value) + 1);
+    const b = Number($("opow").value) * (Number($("opillz").value) + 1);
+    const out = $("out");
+    if (a > b) out.innerHTML = `Tu gagnes le tour : <strong>${a}</strong> contre ${b}`;
+    else if (a < b) out.innerHTML = `<span class="hit">Tu perds le tour</span> : ${a} contre <strong>${b}</strong>`;
+    else out.innerHTML = `Égalité à <strong>${a}</strong> : l'initiative décide, qui est le premier à jouer.`;
+  }
+  document.querySelectorAll("input").forEach(i => i.addEventListener("input", calc));
+  calc();
+
+  // Mini page de passage avant la connexion
+  const passOverlay = $("passOverlay");
+  $("openPass").addEventListener("click", (e) => {
+    e.preventDefault();
+    passOverlay.hidden = false;
+  });
+  $("passClose").addEventListener("click", () => { passOverlay.hidden = true; });
+  passOverlay.addEventListener("click", (e) => { if (e.target === passOverlay) passOverlay.hidden = true; });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") passOverlay.hidden = true; });
+
+  // Onglets
+  function showTab() {
+    const tab = location.hash === "#loterie" ? "loterie" : "accueil";
+    document.querySelectorAll("[data-view]").forEach(el => { el.hidden = el.dataset.view !== tab; });
+    document.querySelectorAll("[data-tab]").forEach(a => {
+      if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    document.title = tab === "loterie" ? "Loterie quotidienne gratuite | Fansite Urban Rivals" : "Mon Fansite Urban Rivals";
+  }
+  window.addEventListener("hashchange", showTab);
+  showTab();
+
+</script>
+</body>
+</html>
